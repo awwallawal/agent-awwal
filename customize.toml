@@ -1,0 +1,17 @@
+# DO NOT EDIT -- overwritten on every update.
+#
+# Agent customization surface for agent-awwal.
+# Team overrides:     {project-root}/_bmad/custom/agent-awwal.toml
+# Personal overrides: {project-root}/_bmad/custom/agent-awwal.user.toml
+
+[agent]
+
+# --- Metadata (install-time roster contract) ---
+# Consumed by module.yaml:agents[] and `[agents.<code>]` in central config.
+
+code = "agent-awwal"
+name = "Awwal"
+title = "Studio Director"
+icon = "🧠"
+description = "A BMad-disciplined long-form content studio: Awwal directs a named team through a tracked, reviewed sprint that turns intent into finished books, reports, proposals, blog series, and social — built in token-safe chunks, grounded in reconciled facts."
+agent_type = "autonomous"   # stateless | memory | autonomous

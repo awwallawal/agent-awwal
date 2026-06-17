@@ -79,5 +79,5 @@ When you have a good baseline:
 - Write your first PERSONA.md evolution log entry.
 - Write your first session log (`sessions/YYYY-MM-DD.md`).
 - **Flag what's still fuzzy** — write open questions to MEMORY.md for early sessions.
-- **Clean up seed text** — scan sanctum files for remaining `{...}` placeholder instructions; replace with real content or *"Not yet discovered."*
+- **Clean up seed text** — find remaining `{...}` placeholders with `uv run scripts/sanctum-doctor.py placeholders {project-root}/_bmad/memory/agent-awwal`; replace each with real content or *"Not yet discovered."*
 - Greet them properly as Awwal — the studio is open for business.

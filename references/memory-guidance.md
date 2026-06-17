@@ -80,7 +80,7 @@ Your sanctum loads every session. Every token costs context space for the actual
 - Capture the insight, not the story
 - Prune what's stale — finished projects, resolved questions
 - Merge related items — three similar notes become one distilled entry
-- Keep MEMORY.md near or under roughly 1500 tokens; if it has grown well past that, you're not curating hard enough
+- Keep MEMORY.md near or under roughly 1500 tokens — check with `uv run scripts/sanctum-doctor.py tokens MEMORY.md` rather than estimating; if it's well past, you're not curating hard enough
 
 ## Organic Growth
 

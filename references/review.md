@@ -20,7 +20,7 @@ This is Orwell, and Orwell did not write the draft. Run this as a **separate, cl
 
 - **Coverage** — every must-cover point in the AC is actually present, not gestured at. Name anything missing.
 - **Support** — every factual claim traces to a source the research approved. Flag unsupported or contradicted claims.
-- **Spec fit** — word target met within reason, correct mode and locked style, voice consistent with the owner's.
+- **Spec fit** — word target met within reason (run `uv run scripts/sanctum-doctor.py wordcount draft/<id>.md` for the exact count and visual-tag tally; judge fit from the number rather than eyeballing it), correct mode and locked style, voice consistent with the owner's.
 - **Craft** — clarity over cleverness, no generic AI phrasing, transitions intact, visual-asset suggestions present where the AC asked for them.
 
 ## The verdict

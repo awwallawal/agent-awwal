@@ -25,6 +25,8 @@ Usage:
     skill-path:   Path to the skill directory (where SKILL.md, references/, assets/ live)
 """
 
+import argparse
+import json
 import sys
 import re
 import shutil
@@ -214,12 +216,14 @@ def substitute_vars(content: str, variables: dict) -> str:
 
 
 def main():
-    if len(sys.argv) < 3:
-        print("Usage: python3 init-sanctum.py <project-root> <skill-path>")
-        sys.exit(1)
+    ap = argparse.ArgumentParser(
+        description="Scaffold Awwal's sanctum from templates (First Breath, idempotent).")
+    ap.add_argument("project_root", help="project root (where _bmad/ lives)")
+    ap.add_argument("skill_path", help="path to the skill directory")
+    args = ap.parse_args()
 
-    project_root = Path(sys.argv[1]).resolve()
-    skill_path = Path(sys.argv[2]).resolve()
+    project_root = Path(args.project_root).resolve()
+    skill_path = Path(args.skill_path).resolve()
 
     # Paths
     bmad_dir = project_root / "_bmad"
@@ -303,6 +307,11 @@ def main():
     print("First Breath scaffolding complete.")
     print("The conversational awakening can now begin.")
     print(f"Sanctum: {sanctum_path}")
+    print(json.dumps({
+        "sanctum": str(sanctum_path),
+        "capabilities_discovered": len(capabilities),
+        "templates_written": len(TEMPLATE_FILES),
+    }))
 
 
 if __name__ == "__main__":

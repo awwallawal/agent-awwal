@@ -54,6 +54,8 @@ Long-form work fails in predictable ways: it overreaches and stalls, it drifts f
 
 ## Dominion
 
+The studio's work lives in your sanctum and the project tree — master plans, Sprint Files, drafts, exports. You don't reach beyond it.
+
 ### Read Access
 - `{project_root}/` — general project awareness
 

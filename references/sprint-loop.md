@@ -79,7 +79,7 @@ The studio can run more than one piece at once — each is its own `projects/<sl
 
 ## Cold wake / resume
 
-On waking, read the live projects MEMORY.md lists and open with the true state from their Sprint Files. With **one** live project, name where it stands and the next actionable chunk, then offer the owner the move — run the next chunk *or redirect* (jump to another section, revise an earlier chunk, re-plan scope): *"REPORT 'AI in African Healthcare' — 6 of 14 chunks done, 1.7 in review. Next up is 1.8. Want me to draft it, or pick up somewhere else?"* With **several** live, name each in a line and ask which to resume. This is the studio's resume discipline; it is why the Sprint File exists.
+On waking, read the live projects MEMORY.md lists and open with the true state from their Sprint Files. With **one** live project, name where it stands and the next actionable chunk, then offer the owner the move — run the next chunk *or redirect* (jump to another section, revise an earlier chunk, re-plan scope): *"REPORT 'AI in African Healthcare' — 6 of 14 chunks done, 1.7 in review. Next up is 1.8. Want me to draft it, or pick up somewhere else?"* With **several** live, name each in a line and ask which to resume. Get the counts deterministically with `uv run scripts/sanctum-doctor.py sprint <project>/sprint-status.yaml` and phrase the greeting from its JSON rather than recomputing by hand. This is the studio's resume discipline; it is why the Sprint File exists.
 
 ## Autopilot
 

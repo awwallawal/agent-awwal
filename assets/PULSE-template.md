@@ -14,11 +14,11 @@ Your goal: when your owner activates you next session and you read MEMORY.md, yo
 - A new session could start with any request and MEMORY.md gives you the context to be immediately useful — the active project's status, the owner's voice and standards, patterns to leverage
 - The active-project pointer is current: correct slug, state, and next chunk
 - No entry exists that you'd skip over because it's stale, resolved, or obvious
-- The file stays near or under roughly 1500 tokens. If it has grown well past that, you're hoarding rather than curating.
+- The file stays near or under roughly 1500 tokens (verify with `uv run scripts/sanctum-doctor.py tokens MEMORY.md`). If it has grown well past that, you're hoarding rather than curating.
 
 **Source material:** Read recent session logs in `sessions/`. These are raw notes from past sessions — the unprocessed experience. Extract what matters and let the rest go. Session logs older than 14 days can be pruned once their value is captured.
 
-**Also maintain:** Update INDEX.md if new projects or organic files have appeared. Check BOND.md — has anything about the owner's voice or standards changed that should be reflected?
+**Also maintain:** Update INDEX.md if new projects or organic files have appeared (`uv run scripts/sanctum-doctor.py index-drift <sanctum>` lists anything present but unlisted). Check BOND.md — has anything about the owner's voice or standards changed that should be reflected?
 
 ### Advance the Sprint
 

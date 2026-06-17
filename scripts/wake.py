@@ -19,6 +19,8 @@ Usage:
     project-root: The root of the project (where _bmad/ lives)
 """
 
+import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -44,14 +46,16 @@ def emit(path: Path) -> None:
 
 
 def main() -> int:
-    args = sys.argv[1:]
-    pulse = "--pulse" in args
-    positional = [a for a in args if not a.startswith("--")]
-    if not positional:
-        print("Usage: wake.py <project-root> [--pulse]", file=sys.stderr)
-        return 2
+    ap = argparse.ArgumentParser(
+        description="Load Awwal's sanctum in one pass, or route to First Breath.")
+    ap.add_argument("project_root", help="project root (where _bmad/ lives)")
+    ap.add_argument("--pulse", action="store_true",
+                    help="scheduled wake: also append PULSE.md")
+    ap.add_argument("--json", action="store_true",
+                    help="emit a machine-readable header instead of the text banner")
+    args = ap.parse_args()
 
-    project_root = Path(positional[0]).resolve()
+    project_root = Path(args.project_root).resolve()
     sanctum = project_root / "_bmad" / "memory" / SKILL_NAME
 
     core_ok = (
@@ -60,19 +64,26 @@ def main() -> int:
         and (sanctum / "MEMORY.md").is_file()
     )
     if not core_ok:
-        print("MODE: FIRST_BREATH")
-        print(f"NO SANCTUM at {sanctum}")
-        print("This is your one birth. Load references/first-breath.md and follow it.")
+        if args.json:
+            print(json.dumps({"mode": "FIRST_BREATH", "sanctum": str(sanctum), "exists": False}))
+        else:
+            print("MODE: FIRST_BREATH")
+            print(f"NO SANCTUM at {sanctum}")
+            print("This is your one birth. Load references/first-breath.md and follow it.")
         return 0
 
-    print("MODE: PULSE" if pulse else "MODE: WAKING")
+    mode = "PULSE" if args.pulse else "WAKING"
+    files = IDENTITY_FILES + (["PULSE.md"] if args.pulse else [])
+    if args.json:
+        print(json.dumps({"mode": mode, "sanctum": str(sanctum), "exists": True, "files": files}))
+        return 0
+
+    print(f"MODE: {mode}")
     print(f"Sanctum: {sanctum}")
-    for name in IDENTITY_FILES:
+    for name in files:
         emit(sanctum / name)
-    if pulse:
-        emit(sanctum / "PULSE.md")
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())

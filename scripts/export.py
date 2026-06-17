@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["markdown"]
+# dependencies = ["markdown", "pyyaml"]
 # ///
 """
 Export — render stitched markdown into md / txt / html / docx / pdf.
@@ -22,6 +22,7 @@ to --out so the work is never lost.
 
 import argparse
 import glob
+import json
 import sys
 from pathlib import Path
 
@@ -34,6 +35,47 @@ def load_markdown(pattern: str) -> str:
     if not paths:
         sys.exit(f"No input found for: {pattern}")
     return "\n\n".join(p.read_text(encoding="utf-8") for p in paths)
+
+
+def load_from_sprint(sprint_path: str, include_pending: bool = False):
+    """Stitch a project's draft chunks in Sprint File order.
+
+    Reads sprint-status.yaml, walks its chunks in declared order, and
+    concatenates draft/<id>.md for each. By default only `done` chunks are
+    included; --include-pending adds drafted-but-unreviewed chunks too. Returns
+    (markdown_text, report) where report names what was included, what is still
+    pending, and any chunk whose draft file is missing.
+    """
+    import yaml
+    sp = Path(sprint_path)
+    data = yaml.safe_load(sp.read_text(encoding="utf-8")) or {}
+    draft_dir = sp.parent / "draft"
+    chunks = data.get("chunks", []) or []
+
+    parts, included, pending, missing = [], [], [], []
+    for ch in chunks:
+        cid = str(ch.get("id", "")).strip()
+        state = str(ch.get("state", "")).strip()
+        is_done = state == "done"
+        if not is_done and not include_pending:
+            pending.append({"id": cid, "state": state})
+            continue
+        f = draft_dir / f"{cid}.md"
+        if f.is_file():
+            parts.append(f.read_text(encoding="utf-8"))
+            included.append(cid)
+        else:
+            missing.append(cid)
+
+    report = {
+        "project": data.get("project"),
+        "total_chunks": len(chunks),
+        "included": included,
+        "pending": pending,
+        "missing": missing,
+        "partial": bool(pending) and not include_pending,
+    }
+    return "\n\n".join(parts), report
 
 
 def md_to_html(md_text: str, title: str) -> str:
@@ -93,8 +135,13 @@ def write_pdf(html: str, out: Path, engine: str) -> None:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--in", dest="inp", required=True, help="input file or glob")
+    ap = argparse.ArgumentParser(description="Render Awwal's work to md/txt/html/docx/pdf.")
+    src = ap.add_mutually_exclusive_group(required=True)
+    src.add_argument("--in", dest="inp", help="input markdown file or glob")
+    src.add_argument("--sprint", help="path to a project's sprint-status.yaml "
+                                       "(stitches reviewed draft chunks in order)")
+    ap.add_argument("--include-pending", action="store_true",
+                    help="with --sprint, also include drafted-but-unreviewed chunks")
     ap.add_argument("--out", required=True)
     ap.add_argument("--format", required=True,
                     choices=["md", "txt", "html", "docx", "pdf"])
@@ -103,7 +150,21 @@ def main() -> int:
                     choices=["weasyprint", "playwright"])
     args = ap.parse_args()
 
-    md_text = load_markdown(args.inp)
+    if args.sprint:
+        md_text, report = load_from_sprint(args.sprint, args.include_pending)
+        print("sprint: " + json.dumps(report), file=sys.stderr)
+        if report["partial"]:
+            print(f"WARNING: partial export — {len(report['included'])} of "
+                  f"{report['total_chunks']} chunks included; "
+                  f"{len(report['pending'])} still pending review. "
+                  f"This document is INCOMPLETE.", file=sys.stderr)
+        if report["missing"]:
+            print(f"WARNING: missing draft files for chunks: "
+                  f"{', '.join(report['missing'])}", file=sys.stderr)
+        if not md_text.strip():
+            return _hint("Nothing to export — no completed chunks found in the Sprint File.")
+    else:
+        md_text = load_markdown(args.inp)
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
 

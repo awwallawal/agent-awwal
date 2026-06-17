@@ -24,6 +24,7 @@ Gather both tracks before judging either. For each material claim, classify:
 - **Agree** → state it, cite the live source, move on.
 - **Only one track has it** → note which, and whether the gap matters.
 - **Conflict** → this is the moment that matters. Do **not** pick for the owner. Present the competing claims plainly — each value, each source, why they might differ (different year, definition, methodology, region) — and let the owner choose the most accurate. Reconciliation conflicts are Perkins' authority to log; record the owner's decision in `master-plan.md` so it is never re-litigated.
+- **Both empty** → if neither track can support a load-bearing claim, don't draft around it as though it were settled. Mark it unsourced, hand it to Perkins, and surface it to the owner with the choices: proceed with the gap flagged in-text, cut the claim, or supply a source. A flagged hole beats a confident invention — and it stops the chunk from ping-ponging between draft and review on an unsupported line.
 
 ## Discipline
 

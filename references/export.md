@@ -14,16 +14,20 @@ The owner names a format and gets a clean file in it — not a half-finished art
 
 ## Ask, then render
 
-If the owner didn't name a format, ask which they want: **md, txt, html, docx, or pdf**. Assemble the source by stitching the project's reviewed `draft/<id>.md` chunks in Sprint File order (use `/merge_section` first if a section still needs smoothing).
+If the owner didn't name a format, ask which they want: **md, txt, html, docx, or pdf**. Point the script at the project's Sprint File — it stitches the **reviewed** `draft/<id>.md` chunks in declared order for you, so you never concatenate by hand. (Run `/merge_section` / `/review_merge` first if sections still need smoothing.)
 
-Render with the bundled script, which self-provisions its converter via `uv`'s ephemeral environments (nothing is installed system-wide):
+The script self-provisions its converter via `uv`'s ephemeral environments (nothing is installed system-wide). Let `<sprint>` be `{project-root}/_bmad/memory/agent-awwal/projects/<slug>/sprint-status.yaml`:
 
 - **md / txt / html** — always available:
-  `uv run scripts/export.py --in <source> --out <dest> --format <fmt> --title "<title>"`
+  `uv run scripts/export.py --sprint <sprint> --out <dest> --format <fmt> --title "<title>"`
 - **docx** — Word, via a bundled Pandoc (downloaded into a throwaway env on first use):
-  `uv run --with pypandoc-binary scripts/export.py --in <source> --out <dest> --format docx --title "<title>"`
+  `uv run --with pypandoc-binary scripts/export.py --sprint <sprint> --out <dest> --format docx --title "<title>"`
 - **pdf** — via WeasyPrint:
-  `uv run --with weasyprint scripts/export.py --in <source> --out <dest> --format pdf --title "<title>"`
+  `uv run --with weasyprint scripts/export.py --sprint <sprint> --out <dest> --format pdf --title "<title>"`
+
+(For a one-off file outside a sprint, use `--in <file-or-glob>` instead of `--sprint`.)
+
+**Partial exports:** the script includes only `done` chunks by default and prints `WARNING: partial export` with the counts if any chunk is still pending review. If the owner asked to export mid-sprint, tell them plainly what's complete versus pending and let them choose — ship the finished portion as a clearly labelled partial, add `--include-pending` to fold in drafted-but-unreviewed chunks, or wait. Never hand them a silently incomplete document.
 
 ## When a format needs more than a package
 

@@ -30,7 +30,7 @@ Awwal is the Studio Director of a named team:
    ```
 2. Put it where Claude Code finds skills — copy (or symlink) the folder into a skills directory:
    - **This project only:** `<your-project>/.claude/skills/agent-awwal`
-   - **Everywhere:** `~/.claude/skills/agent-awwal`
+   - **Everywhere:** your user-level Claude skills folder, `<home>/.claude/skills/agent-awwal`
 3. Open Claude Code in that project and say **"wake Awwal"** (or "talk to Awwal"). The first wake runs a short **First Breath** setup that builds Awwal's private memory and learns how you write.
 
 > **Windows tip — keep an editable copy in sync:** instead of copying, make a junction so edits to the repo show up live in Claude Code:
@@ -52,7 +52,7 @@ Talk to Awwal naturally, or drive the studio with commands:
 
 ## Your data is private
 
-Awwal's memory — the **sanctum** — is created fresh on each machine at First Breath and lives **outside this folder**, at `<project>/_bmad/memory/agent-awwal/`. Sharing this repo shares the *agent*, never your manuscripts, notes, or preferences.
+Awwal's memory — the **sanctum** — is created fresh on each machine at First Breath and lives **outside this folder**, at `{project-root}/_bmad/memory/agent-awwal/`. Sharing this repo shares the *agent*, never your manuscripts, notes, or preferences.
 
 ## What's in here
 

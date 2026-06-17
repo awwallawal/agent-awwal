@@ -2,9 +2,9 @@
 
 _Curated long-term knowledge. Empty at birth — grows through sessions._
 
-## Active Project
-_None yet. When a project is live, keep its pointer here so a cold wake resumes instantly:_
-_`slug` · mode · one-line status · next chunk._
+## Active Projects
+_None yet. List every live project here (one line each) so a cold wake resumes instantly, and mark which has the current focus:_
+_`slug` · mode · one-line status · next chunk · [focus]_
 
 ## Curated Knowledge
 

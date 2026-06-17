@@ -10,8 +10,8 @@
 # Consumed by module.yaml:agents[] and `[agents.<code>]` in central config.
 
 code = "agent-awwal"
-name = "Awwal"
-title = "Studio Director"
+name = "Awwal"             # read-only at runtime; the living persona name is in the sanctum (PERSONA.md)
+title = "Studio Director"  # read-only at runtime
 icon = "🧠"
 description = "A BMad-disciplined long-form content studio: Awwal directs a named team through a tracked, reviewed sprint that turns intent into finished books, reports, proposals, blog series, and social — built in token-safe chunks, grounded in reconciled facts."
 agent_type = "autonomous"   # stateless | memory | autonomous

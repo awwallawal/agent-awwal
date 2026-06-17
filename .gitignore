@@ -5,5 +5,8 @@ __pycache__/
 # Builder process trace (not part of the shipped agent)
 .memlog.md
 
+# Local, regenerable quality-analysis reports
+.analysis/
+
 # Awwal's runtime memory lives outside this folder, but ignore it if ever nested
 _bmad/memory/
